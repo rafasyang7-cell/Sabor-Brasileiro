@@ -1,0 +1,134 @@
+/* ================= HEADER EXCLUSIVO ================= */
+
+/* Container do nome do usuário que aparece após o cadastro */
+.usuario-header {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verde-brasil);
+    background: rgba(45, 90, 39, 0.08);
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(45, 90, 39, 0.1);
+}
+
+/* Estado ativo quando o usuário está logado/cadastrado */
+.usuario-logado {
+    background: var(--verde-brasil);
+    color: white !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(45, 90, 39, 0.2);
+}
+
+.usuario-logado i {
+    color: white;
+}
+
+/* Ícone do Menu Hamburguer */
+.hamburger {
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--verde-brasil);
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger:hover {
+    background: var(--verde-brasil);
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Ícone do Carrinho */
+.cart-icon {
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--verde-brasil);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.cart-icon:hover {
+    color: var(--terracota);
+    transform: translateY(-2px);
+}
+
+/* Badge do contador (o númerozinho) */
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--terracota);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* Animação quando um item é adicionado ao carrinho */
+.bump {
+    animation: bounce 0.4s ease-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.4);
+    }
+}
+
+/* Estilo para os links da navegação se você usar no desktop */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--texto-escuro);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--terracota);
+}
+
+/* Responsividade do Header */
+@media (max-width: 480px) {
+    .usuario-header span {
+        display: none;
+        /* Esconde o nome "Olá, Fulano" e deixa só o ícone no mobile se o espaço for curto */
+    }
+
+    .usuario-header {
+        padding: 8px;
+    }
+}
+
+header {
+    /* Isso cria um efeito de vidro (Glassmorphism) bem moderno */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}

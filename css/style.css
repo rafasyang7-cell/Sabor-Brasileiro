@@ -1,0 +1,382 @@
+/* ================= VARIÁVEIS ================= */
+:root {
+    --verde-brasil: #2d5a27;
+    --terracota: #e67e22;
+    --terracota-dark: #d35400;
+    --fundo-creme: #fdfaf5;
+    --texto-escuro: #2c3e50;
+    --sombra: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--fundo-creme);
+    color: var(--texto-escuro);
+    overflow-x: hidden;
+    padding-top: 90px;
+
+    /* ADICIONE ESSAS 4 LINHAS ABAIXO */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Faz o corpo ter no mínimo a altura da tela inteira */
+}
+
+/* Efeito de subida para a seção de cadastro */
+#secaoCadastro {
+    transition: transform 0.8s ease-in-out, opacity 0.5s;
+}
+
+/* Estilo para esconder o conteúdo principal antes do cadastro */
+.hidden-content {
+    display: none;
+    opacity: 0;
+}
+
+.show-content {
+    display: block !important;
+    animation: aparecer 0.5s forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= HEADER ================= */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white;
+    box-shadow: var(--sombra);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--verde-brasil);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.hamburger {
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--verde-brasil);
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    height: 100%;
+    background: white;
+    box-shadow: var(--sombra);
+    z-index: 2000;
+    transition: 0.4s;
+    padding: 25px;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar-links {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.sidebar-links li {
+    margin-bottom: 20px;
+}
+
+.sidebar-links a {
+    text-decoration: none;
+    color: var(--texto-escuro);
+    font-weight: 500;
+}
+
+/* ================= CARRINHO LATERAL ATUALIZADO ================= */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 380px;
+    height: 100%;
+    background: white;
+    box-shadow: var(--sombra);
+    z-index: 2000;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+#itensCarrinhoLateral {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* BOX DO ITEM (ONDE FICA A FOTO PEQUENA) */
+.cart-item-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+/* A FOTO PEQUENA DO PRATO */
+.cart-img-mini {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+}
+
+.cart-item-price {
+    font-size: 0.85rem;
+    color: var(--terracota);
+}
+
+.btn-remove {
+    background: #ffeded;
+    color: #ff4d4d;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-remove:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+.cart-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+/* ================= CARDÁPIO ================= */
+.grid-cardapio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 15px 15px 5px;
+}
+
+.card p {
+    padding: 0 15px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.card select {
+    width: 90%;
+    margin: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* ================= BOTÕES ================= */
+.btn-add,
+.btn-add-bebida,
+#btnSalvarCadastro,
+#btnIrCheckout,
+#btnFinalizarZap,
+#btnEnviarSugestao {
+    width: calc(100% - 30px);
+    margin: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--terracota);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover,
+.btn-add-bebida:hover,
+#btnSalvarCadastro:hover,
+#btnIrCheckout:hover,
+#btnFinalizarZap:hover {
+    background: var(--terracota-dark);
+}
+
+.animar {
+    animation: pulse 0.35s ease;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================= CADASTRO ================= */
+.glass-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    max-width: 600px;
+    margin: auto;
+}
+
+.glass-card input,
+.glass-card select,
+textarea {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+/* ================= AVALIAÇÕES ================= */
+.grid-avaliacoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card-avaliacao {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.card-avaliacao img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px) {
+    .cart-sidebar {
+        width: 100%;
+    }
+
+    .sidebar {
+        width: 85%;
+    }
+
+    #boasVindas {
+        display: none;
+    }
+}

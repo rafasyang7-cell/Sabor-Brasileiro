@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Brasileiro - Cardápio Digital</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <div class="logo">
+                <i class="fas fa-bowl-food"></i> Sabor Brasileiro
+            </div>
+
+            <div class="header-right">
+                <div class="usuario-header">
+                    <span id="boasVindas"><i class="fas fa-circle-user"></i> Olá, visitante!</span>
+                </div>
+
+                <div class="cart-icon" id="openCart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sidebar" id="menuLateral">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <i class="fas fa-times" id="closeMenu"></i>
+        </div>
+
+        <ul class="sidebar-links">
+            <li><a href="#secaoCadastro"><i class="fas fa-user-circle"></i> Minha Conta</a></li>
+            <li><a href="#"><i class="fas fa-history"></i> Histórico de Pedidos</a></li>
+            <li><a href="#"><i class="fas fa-headset"></i> Suporte</a></li>
+            <li><a href="#"><i class="fas fa-shield-alt"></i> Políticas de Privacidade</a></li>
+            <li><a href="#"><i class="fas fa-file-contract"></i> Termos de Uso</a></li>
+        </ul>
+
+        <div class="sugestao-chef">
+            <h4><i class="fas fa-lightbulb"></i> Sugestão ao Chef</h4>
+            <textarea id="sugestaoTexto" placeholder="Qual prato você quer ver aqui?"></textarea>
+            <button class="btn-principal" id="btnEnviarSugestao">Enviar</button>
+        </div>
+    </nav>
+
+    <aside class="cart-sidebar" id="carrinhoLateral">
+        <div class="cart-header">
+            <h3><i class="fas fa-cart-shopping"></i> Meu Carrinho</h3>
+            <i class="fas fa-arrow-right" id="closeCart"></i>
+        </div>
+
+        <div id="itensCarrinhoLateral" class="cart-items-container">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-info">
+                <span>Total:</span>
+                <span id="valorTotalLateral">R$ 0,00</span>
+            </div>
+            <p class="entrega-aviso"><i class="fas fa-truck-fast"></i> Entrega Grátis</p>
+            <button class="btn-principal btn-block" id="btnIrCheckout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <main class="container">
+
+        <section id="secaoCadastro" class="cadastro-section">
+            <div class="glass-card">
+                <h2><i class="fas fa-address-card"></i> Faça sua conta</h2>
+                <div class="inputs-group">
+                    <input type="text" id="nomeUser" placeholder="Seu Nome completo" required>
+                    <input type="text" id="enderecoUser" placeholder="Seu Endereço de entrega" required>
+                    <input type="text" id="comidaFav" placeholder="Sua Comida favorita">
+                    <button class="btn-principal" id="btnSalvarCadastro">Salvar Cadastro</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="conteudoPrincipal" class="hidden-content">
+
+            <section id="pratos" class="menu-section">
+                <h2 class="section-title">Pratos Principais</h2>
+                <div class="grid-cardapio">
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/feijoada.jpg" alt="Feijoada"></div>
+                        <div class="card-content">
+                            <h3>Feijoada</h3>
+                            <p class="descricao">Feijão preto, carnes nobres, arroz,farofa e couve</p>
+                            <select class="select-preco" id="size-feijoada">
+                                <option value="18">P - R$ 18,00</option>
+                                <option value="22">M - R$ 22,00</option>
+                                <option value="28">G - R$ 28,00</option>
+                            </select>
+                            <button class="btn-add" data-nome="Feijoada" data-id="size-feijoada"
+                                data-img="img/feijoada.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/strogonoff.jpg" alt="Strogonoff"></div>
+                        <div class="card-content">
+                            <h3>Strogonoff de Frango</h3>
+                            <p class="descricao">Frango cremoso com arroz e batata palha.</p>
+                            <select class="select-preco" id="size-strogonoff">
+                                <option value="16">P - R$ 16,00</option>
+                                <option value="20">M - R$ 20,00</option>
+                                <option value="25">G - R$ 25,00</option>
+                            </select>
+                            <button class="btn-add" data-nome="Strogonoff" data-id="size-strogonoff"
+                                data-img="img/strogonoff.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/parmegiana.jpg" alt="Parmegiana"></div>
+                        <div class="card-content">
+                            <h3>Bife à Parmegiana</h3>
+                            <p class="descricao">Parmegian com molho artesanal, queijo, arroz e batata
+                                frita.</p>
+                            <select class="select-preco" id="size-parmegiana">
+                                <option value="20">P - R$ 20,00</option>
+                                <option value="24">M - R$ 24,00</option>
+                                <option value="30">G - R$ 30,00</option>
+                            </select>
+                            <button class="btn-add" data-nome="Parmegiana" data-id="size-parmegiana"
+                                data-img="img/parmegiana.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/churrasco.jpg" alt="Churrasco"></div>
+                        <div class="card-content">
+                            <h3>Churrasco</h3>
+                            <p class="descricao">Mix de carnes, arroz, vinagrete e farofa.</p>
+                            <select class="select-preco" id="size-churrasco">
+                                <option value="22">P - R$ 22,00</option>
+                                <option value="27">M - R$ 27,00</option>
+                                <option value="33">G - R$ 33,00</option>
+                            </select>
+                            <button class="btn-add" data-nome="Churrasco" data-id="size-churrasco"
+                                data-img="img/churrasco.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/escondidinho.jpg" alt="Escondidinho"></div>
+                        <div class="card-content">
+                            <h3>Escondidinho</h3>
+                            <p class="descricao">Purê de mandioca com carne seca.</p>
+                            <select class="select-preco" id="size-escondidinho">
+                                <option value="18">P - R$ 18,00</option>
+                                <option value="23">M - R$ 23,00</option>
+                                <option value="29">G - R$ 29,00</option>
+                            </select>
+                            <button class="btn-add" data-nome="Escondidinho" data-id="size-escondidinho"
+                                data-img="img/escondidinho.jpg">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bebidas" class="menu-section">
+                <h2 class="section-title">Bebidas Geladas</h2>
+                <div class="grid-cardapio">
+                    <div class="card">
+                        <div class="card-img"><img src="img/coca.jpg" alt="Coca-Cola"></div>
+                        <div class="card-content">
+                            <h3>Coca-Cola</h3>
+                            <p class="descricao">Lata 350ml.</p>
+                            <span class="card-price">R$ 6,00</span>
+                            <button class="btn-add-bebida" data-nome="Coca-Cola" data-preco="6"
+                                data-img="img/coca.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/guarana.jpg" alt="Guaraná"></div>
+                        <div class="card-content">
+                            <h3>Guaraná Antarctica</h3>
+                            <p class="descricao">Lata 350ml.</p>
+                            <span class="card-price">R$ 5,00</span>
+                            <button class="btn-add-bebida" data-nome="Guaraná" data-preco="5"
+                                data-img="img/guarana.jpg">Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img"><img src="img/h2o.jpg" alt="H2O"></div>
+                        <div class="card-content">
+                            <h3>H2O Limoneto</h3>
+                            <p class="descricao">500ml.</p>
+                            <span class="card-price">R$ 7,50</span>
+                            <button class="btn-add-bebida" data-nome="H2O" data-preco="7.5"
+                                data-img="img/h2o.jpg">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="avaliacoes" class="menu-section">
+                <h2 class="section-title">Avaliações</h2>
+                <div class="grid-avaliacoes">
+                    <div class="card-avaliacao">
+                        <img src="img/cliente1.jpg" alt="Cliente">
+                        <h4>José Antônio</h4>
+                        <div class="estrelas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Melhor feijoada! Chegou quentinha."</p>
+                    </div>
+                    <div class="card-avaliacao">
+                        <img src="img/cliente2.jpg" alt="Cliente">
+                        <h4>Maria Fonseca</h4>
+                        <div class="estrelas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-stroke"></i></div>
+                        <p>"O churrasco é muito bem servido."</p>
+                    </div>
+                    <div class="card-avaliacao">
+                        <img src="img/cliente3.jpg" alt="Cliente">
+                        <h4>Davi Novais</h4>
+                        <div class="estrelas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Strogonoff impecável! Recomendo."</p>
+                    </div>
+                    <div class="card-avaliacao">
+                        <img src="img/cliente4.jpg" alt="Cliente">
+                        <h4>Ana Luiza</h4>
+                        <div class="estrelas"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Entrega rápida e comida de qualidade."</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="checkout" class="checkout-section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-check-circle"></i> Finalizar Pedido</h2>
+                    <div id="resumoCarrinho" class="resumo-checkout">
+                        <h4>Seu carrinho está vazio</h4>
+                    </div>
+
+                    <div class="checkout-form">
+                        <label>Como deseja receber?</label>
+                        <select id="opcaoEntrega">
+                            <option value="Entrega">Entrega (Grátis)</option>
+                            <option value="Retirada">Retirada na Loja</option>
+                        </select>
+                        <input type="text" id="enderecoFinal" placeholder="Confirme seu endereço de entrega">
+
+                        <label>Forma de Pagamento:</label>
+                        <select id="pagamento">
+                            <option value="Pix">Pix</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Cartão de Débito">Cartão de Débito</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+
+                        <button class="btn-whatsapp" id="btnFinalizarZap">
+                            <i class="fab fa-whatsapp"></i> Enviar Pedido para o WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><i class="fas fa-location-dot"></i> Av. Brasil, 1500 - São Paulo/SP</p>
+            <p>Sabor Brasileiro <i class="fas fa-utensils"></i> | &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>
